@@ -28,7 +28,12 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
-      - run: node scripts/build-pages.mjs
+      - name: Lint source
+        run: npm run lint
+      - name: Build and verify static HTML
+        run: |
+          node scripts/build-pages.mjs
+          python3 scripts/check-pages.py
         env:
           PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
       - uses: actions/upload-pages-artifact@v3
