@@ -20,3 +20,14 @@ npm run build
 ```
 
 La configuration de publication Sites est conservée dans `.openai/hosting.json`.
+
+## Vérifier l’export GitHub Pages
+
+```sh
+npm run lint
+PAGES_BASE_PATH=/blog node scripts/build-pages.mjs
+PAGES_BASE_PATH=/blog python3 scripts/check-pages.py
+```
+
+Utiliser le même préfixe pour la construction et le contrôle (une chaîne vide
+pour un site à la racine). Le contrôle ne visite pas les liens externes.
